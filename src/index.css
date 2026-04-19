@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vardhaman Alliance — Construction Consultancy Design System
+   Palette: Deep Navy + Warm Gold + Cream
+   All colors HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 222 60% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 60% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 60% 12%;
+
+    /* Deep navy from reference */
+    --primary: 222 60% 16%;
+    --primary-foreground: 40 33% 97%;
+    --primary-glow: 222 70% 28%;
+
+    /* Warm gold accent */
+    --accent: 40 55% 53%;
+    --accent-foreground: 222 60% 12%;
+    --accent-glow: 42 70% 65%;
+
+    --secondary: 40 25% 92%;
+    --secondary-foreground: 222 60% 16%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 222 15% 40%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 40 55% 53%;
+
+    --radius: 0.5rem;
+
+    /* Per-service accent colors */
+    --teal: 178 65% 38%;
+    --teal-glow: 178 60% 55%;
+    --terracotta: 14 70% 52%;
+    --terracotta-glow: 18 78% 65%;
+    --emerald: 158 60% 35%;
+    --emerald-glow: 158 55% 50%;
+    --royal: 248 55% 48%;
+    --royal-glow: 248 60% 65%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(222 60% 12% / 0.85), hsl(222 70% 20% / 0.7));
+    --gradient-gold: linear-gradient(135deg, hsl(40 55% 53%), hsl(42 70% 65%));
+    --gradient-navy: linear-gradient(180deg, hsl(222 60% 12%), hsl(222 70% 20%));
+    --gradient-teal: linear-gradient(135deg, hsl(var(--teal)), hsl(var(--teal-glow)));
+    --gradient-terracotta: linear-gradient(135deg, hsl(var(--terracotta)), hsl(var(--terracotta-glow)));
+    --gradient-emerald: linear-gradient(135deg, hsl(var(--emerald)), hsl(var(--emerald-glow)));
+    --gradient-royal: linear-gradient(135deg, hsl(var(--royal)), hsl(var(--royal-glow)));
+    --gradient-overlay: linear-gradient(180deg, hsl(222 60% 8% / 0.3) 0%, hsl(222 60% 8% / 0.85) 100%);
+
+    /* Shadows */
+    --shadow-elegant: 0 20px 60px -20px hsl(222 60% 12% / 0.35);
+    --shadow-gold: 0 12px 40px -10px hsl(40 55% 53% / 0.45);
+    --shadow-card: 0 8px 30px -12px hsl(222 60% 12% / 0.18);
+
+    /* Motion */
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+  }
+
+  .gold-line {
+    @apply inline-block h-[2px] w-12 bg-accent;
+  }
+
+  .hero-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-teal {
+    background: var(--gradient-teal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-terracotta {
+    background: var(--gradient-terracotta);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-emerald {
+    background: var(--gradient-emerald);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-royal {
+    background: var(--gradient-royal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .card-hover {
+    transition: all 0.5s var(--transition-smooth);
+  }
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elegant);
+  }
+}
